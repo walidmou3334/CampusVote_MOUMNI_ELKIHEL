@@ -25,7 +25,7 @@ VITE_FIREBASE_PROJECT_ID=valeur_projectId
 VITE_FIREBASE_STORAGE_BUCKET=valeur_storageBucket
 VITE_FIREBASE_MESSAGING_SENDER_ID=valeur_messagingSenderId
 VITE_FIREBASE_APP_ID=valeur_appId
-VITE_UNIVERSITY_DOMAIN=um6p.ma
+VITE_UNIVERSITY_DOMAIN=uca.ma.ac
 ```
 
 3. Authentication > Commencer > Mode de connexion > E-mail/Mot de passe > Activer.
@@ -142,3 +142,21 @@ L'identifiant de chaque vote est l'UID de Firebase Authentication. Un étudiant 
 | Site Firebase Hosting | Inscription, connexion et vote fonctionnels |
 
 État de validation à la livraison : syntaxe JavaScript contrôlée avec Node. Le réseau npm était inaccessible dans l'environnement de génération; le build Vite, les règles dans l'émulateur et les tests réels sur Firebase restent à effectuer. Aucun projet Firebase réel n'a été créé ou déployé.
+
+## Application en ligne
+
+L'application CampusVote est accessible sur Firebase Hosting :
+
+[Accéder à CampusVote](https://campusvote-daf3a.web.app/)
+
+## 8. Déploiement final
+
+- Plateforme : Firebase Hosting
+- Projet Firebase : campusvote-daf3a
+- Domaine universitaire : @uca.ac.ma
+- Application : https://campusvote-daf3a.web.app/
+
+Projet réalisé dans le cadre du TP 6 DBJS.
+
+ENSA Safi — Université Cadi Ayyad
+Année universitaire 2026-2027
