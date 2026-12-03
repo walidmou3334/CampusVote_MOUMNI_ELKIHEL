@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function student() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower().matches('^[^@]+@uca[.]ac[.]ma$');
+    }
+    function eventPath(eventId) {
+      return /databases/$(database)/documents/Events/$(eventId);
+    }
+    function votePath(eventId, uid) {
+      return /databases/$(database)/documents/Events/$(eventId)/Votes/$(uid);
+    }
+    function validIncrement(before, after, choice) {
+      return after.diff(before).affectedKeys().hasOnly(['yesVotes', 'noVotes', 'updatedAt'])
+        && after.yesVotes is int && after.noVotes is int
+        && after.yesVotes == before.yesVotes + (choice == 'yes' ? 1 : 0)
+        && after.noVotes == before.noVotes + (choice == 'no' ? 1 : 0)
+        && after.updatedAt == request.time;
+    }
+    match /Events/{eventId} {
+      allow read: if student();
+      // Le compteur ne peut changer que lors de la création simultanée d'un vote.
+      allow update: if student()
+        && !exists(votePath(eventId, request.auth.uid))
+        && getAfter(votePath(eventId, request.auth.uid)).data.vote in ['yes', 'no']
+        && validIncrement(resource.data, request.resource.data,
+             getAfter(votePath(eventId, request.auth.uid)).data.vote);
+      allow create, delete: if false;
+      match /Votes/{uid} {
+        allow get: if student() && request.auth.uid == uid;
+        allow list, update, delete: if false;
+        allow create: if student() && request.auth.uid == uid
+          && request.resource.data.keys().hasAll(['eventId','userId','vote','createdAt'])
+          && request.resource.data.keys().hasOnly(['eventId','userId','vote','createdAt'])
+          && request.resource.data.eventId == eventId
+          && request.resource.data.userId == uid
+          && request.resource.data.vote in ['yes', 'no']
+          && request.resource.data.createdAt == request.time
+          && validIncrement(get(eventPath(eventId)).data, getAfter(eventPath(eventId)).data,
+               request.resource.data.vote);
+      }
+    }
+  }
+}

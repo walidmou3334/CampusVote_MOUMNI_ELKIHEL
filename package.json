@@ -1,0 +1,1 @@
+{"name":"campusvote","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview","seed":"node scripts/seed.mjs"},"dependencies":{"firebase":"^11.10.0","vue":"^3.5.17"},"devDependencies":{"@vitejs/plugin-vue":"^5.2.4","vite":"^6.3.5","firebase-admin":"^13.4.0"}}
